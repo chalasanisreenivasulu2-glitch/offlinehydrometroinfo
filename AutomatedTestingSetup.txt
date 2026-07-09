@@ -1,0 +1,536 @@
+# Automated Testing Setup for Hyderabad Metro App
+
+## Overview
+This guide will help you set up automated testing using Jest (unit tests) and Detox (E2E tests) for your React Native app.
+
+---
+
+## Part 1: Jest Setup (Unit & Integration Tests)
+
+### Step 1: Install Jest Dependencies
+
+```bash
+npm install --save-dev @testing-library/react-native @testing-library/jest-native jest
+```
+
+### Step 2: Configure Jest
+
+Create or update `jest.config.js` in your project root:
+
+```javascript
+module.exports = {
+  preset: 'react-native',
+  setupFilesAfterEnv: ['@testing-library/jest-native/extend-expect'],
+  transformIgnorePatterns: [
+    'node_modules/(?!(react-native|@react-native|@react-navigation)/)',
+  ],
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx,ts,tsx}',
+    '!src/**/*.test.{js,jsx,ts,tsx}',
+    '!src/**/index.{js,jsx,ts,tsx}',
+  ],
+  coverageThreshold: {
+    global: {
+      statements: 70,
+      branches: 70,
+      functions: 70,
+      lines: 70,
+    },
+  },
+};
+```
+
+### Step 3: Add Test Scripts to package.json
+
+```json
+{
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  }
+}
+```
+
+### Step 4: Sample Unit Tests
+
+Create `src/components/__tests__/StationSearch.test.js`:
+
+```javascript
+import React from 'react';
+import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import StationSearch from '../StationSearch';
+
+describe('StationSearch Component', () => {
+  const mockStations = [
+    { id: 1, name: 'Miyapur', line: 'Red' },
+    { id: 2, name: 'JNTU', line: 'Red' },
+    { id: 3, name: 'Ameerpet', line: 'Red' },
+  ];
+
+  test('renders search input', () => {
+    const { getByPlaceholderText } = render(
+      <StationSearch stations={mockStations} />
+    );
+    expect(getByPlaceholderText('Search station...')).toBeTruthy();
+  });
+
+  test('filters stations based on search input', async () => {
+    const { getByPlaceholderText, getByText, queryByText } = render(
+      <StationSearch stations={mockStations} />
+    );
+    
+    const searchInput = getByPlaceholderText('Search station...');
+    fireEvent.changeText(searchInput, 'Miya');
+    
+    await waitFor(() => {
+      expect(getByText('Miyapur')).toBeTruthy();
+      expect(queryByText('JNTU')).toBeNull();
+    });
+  });
+
+  test('calls onSelect when station is selected', () => {
+    const mockOnSelect = jest.fn();
+    const { getByText } = render(
+      <StationSearch 
+        stations={mockStations} 
+        onSelect={mockOnSelect}
+      />
+    );
+    
+    fireEvent.press(getByText('Miyapur'));
+    expect(mockOnSelect).toHaveBeenCalledWith(mockStations[0]);
+  });
+});
+```
+
+Create `src/utils/__tests__/fareCalculator.test.js`:
+
+```javascript
+import { calculateFare, calculateDistance } from '../fareCalculator';
+
+describe('Fare Calculator', () => {
+  test('calculates minimum fare for adjacent stations', () => {
+    const fare = calculateFare(1); // 1 station distance
+    expect(fare).toBe(10);
+  });
+
+  test('calculates fare for medium distance', () => {
+    const fare = calculateFare(5); // 5 stations
+    expect(fare).toBe(20);
+  });
+
+  test('calculates maximum fare for longest distance', () => {
+    const fare = calculateFare(30); // 30 stations
+    expect(fare).toBe(60);
+  });
+
+  test('returns smart card discount', () => {
+    const tokenFare = calculateFare(10, 'token');
+    const cardFare = calculateFare(10, 'smartcard');
+    expect(cardFare).toBeLessThan(tokenFare);
+  });
+});
+```
+
+Create `src/screens/__tests__/RouteCalculator.test.js`:
+
+```javascript
+import React from 'react';
+import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import RouteCalculator from '../RouteCalculator';
+
+describe('RouteCalculator Screen', () => {
+  test('shows error when same station selected', async () => {
+    const { getByText, getByTestId } = render(<RouteCalculator />);
+    
+    // Simulate selecting same station for source and destination
+    fireEvent.press(getByTestId('source-select'));
+    fireEvent.press(getByText('Ameerpet'));
+    
+    fireEvent.press(getByTestId('destination-select'));
+    fireEvent.press(getByText('Ameerpet'));
+    
+    fireEvent.press(getByText('Find Route'));
+    
+    await waitFor(() => {
+      expect(getByText(/source and destination cannot be same/i)).toBeTruthy();
+    });
+  });
+
+  test('calculates route successfully', async () => {
+    const { getByText, getByTestId } = render(<RouteCalculator />);
+    
+    fireEvent.press(getByTestId('source-select'));
+    fireEvent.press(getByText('Miyapur'));
+    
+    fireEvent.press(getByTestId('destination-select'));
+    fireEvent.press(getByText('Ameerpet'));
+    
+    fireEvent.press(getByText('Find Route'));
+    
+    await waitFor(() => {
+      expect(getByText(/stations/i)).toBeTruthy();
+      expect(getByText(/fare/i)).toBeTruthy();
+    });
+  });
+});
+```
+
+---
+
+## Part 2: Detox Setup (E2E Tests)
+
+### Step 1: Install Detox
+
+```bash
+npm install --save-dev detox detox-cli
+```
+
+### Step 2: Initialize Detox
+
+```bash
+detox init
+```
+
+### Step 3: Configure Detox
+
+Create or update `.detoxrc.js`:
+
+```javascript
+module.exports = {
+  testRunner: {
+    args: {
+      '$0': 'jest',
+      config: 'e2e/jest.config.js',
+    },
+    jest: {
+      setupTimeout: 120000,
+    },
+  },
+  apps: {
+    'android.debug': {
+      type: 'android.apk',
+      binaryPath: 'android/app/build/outputs/apk/debug/app-debug.apk',
+      build: 'cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug',
+      reversePorts: [8081],
+    },
+    'android.release': {
+      type: 'android.apk',
+      binaryPath: 'android/app/build/outputs/apk/release/app-release.apk',
+      build: 'cd android && ./gradlew assembleRelease assembleAndroidTest -DtestBuildType=release',
+    },
+  },
+  devices: {
+    simulator: {
+      type: 'android.emulator',
+      device: {
+        avdName: 'Pixel_5_API_31',
+      },
+    },
+    attached: {
+      type: 'android.attached',
+      device: {
+        adbName: '.*',
+      },
+    },
+  },
+  configurations: {
+    'android.debug': {
+      device: 'simulator',
+      app: 'android.debug',
+    },
+    'android.release': {
+      device: 'simulator',
+      app: 'android.release',
+    },
+  },
+};
+```
+
+### Step 4: Create E2E Test Files
+
+Create `e2e/jest.config.js`:
+
+```javascript
+module.exports = {
+  maxWorkers: 1,
+  testTimeout: 120000,
+  testEnvironment: './environment',
+  reporters: ['detox/runners/jest/reporter'],
+  globalSetup: 'detox/runners/jest/globalSetup',
+  globalTeardown: 'detox/runners/jest/globalTeardown',
+  verbose: true,
+};
+```
+
+Create `e2e/firstTest.e2e.js`:
+
+```javascript
+describe('Hyderabad Metro App E2E Tests', () => {
+  beforeAll(async () => {
+    await device.launchApp();
+  });
+
+  beforeEach(async () => {
+    await device.reloadReactNative();
+  });
+
+  it('should show home screen on launch', async () => {
+    await expect(element(by.text('Hyderabad Metro'))).toBeVisible();
+  });
+
+  it('should navigate to route planner', async () => {
+    await element(by.text('Plan Route')).tap();
+    await expect(element(by.text('Select Source'))).toBeVisible();
+    await expect(element(by.text('Select Destination'))).toBeVisible();
+  });
+});
+```
+
+Create `e2e/routeCalculation.e2e.js`:
+
+```javascript
+describe('Route Calculation', () => {
+  beforeAll(async () => {
+    await device.launchApp();
+  });
+
+  it('should calculate route between two stations', async () => {
+    // Navigate to route planner
+    await element(by.id('route-planner-tab')).tap();
+    
+    // Select source station
+    await element(by.id('source-input')).tap();
+    await element(by.text('Miyapur')).tap();
+    
+    // Select destination station
+    await element(by.id('destination-input')).tap();
+    await element(by.text('Ameerpet')).tap();
+    
+    // Calculate route
+    await element(by.id('calculate-route-button')).tap();
+    
+    // Verify results
+    await expect(element(by.id('route-result'))).toBeVisible();
+    await expect(element(by.text(/fare/i))).toBeVisible();
+    await expect(element(by.text(/stations/i))).toBeVisible();
+  });
+
+  it('should show error for same source and destination', async () => {
+    await element(by.id('route-planner-tab')).tap();
+    
+    await element(by.id('source-input')).tap();
+    await element(by.text('Ameerpet')).tap();
+    
+    await element(by.id('destination-input')).tap();
+    await element(by.text('Ameerpet')).tap();
+    
+    await element(by.id('calculate-route-button')).tap();
+    
+    await expect(element(by.text(/cannot be same/i))).toBeVisible();
+  });
+
+  it('should swap source and destination', async () => {
+    await element(by.id('route-planner-tab')).tap();
+    
+    await element(by.id('source-input')).tap();
+    await element(by.text('Miyapur')).tap();
+    
+    await element(by.id('destination-input')).tap();
+    await element(by.text('LB Nagar')).tap();
+    
+    await element(by.id('swap-button')).tap();
+    
+    // Verify stations are swapped
+    await expect(element(by.id('source-input')).and(by.text('LB Nagar'))).toBeVisible();
+    await expect(element(by.id('destination-input')).and(by.text('Miyapur'))).toBeVisible();
+  });
+});
+```
+
+Create `e2e/stationSearch.e2e.js`:
+
+```javascript
+describe('Station Search', () => {
+  beforeAll(async () => {
+    await device.launchApp();
+  });
+
+  it('should search and filter stations', async () => {
+    await element(by.id('route-planner-tab')).tap();
+    await element(by.id('source-input')).tap();
+    
+    // Type search query
+    await element(by.id('station-search-input')).typeText('Miya');
+    
+    // Verify filtered results
+    await expect(element(by.text('Miyapur'))).toBeVisible();
+    await expect(element(by.text('JNTU'))).not.toBeVisible();
+  });
+
+  it('should show no results for invalid search', async () => {
+    await element(by.id('route-planner-tab')).tap();
+    await element(by.id('source-input')).tap();
+    
+    await element(by.id('station-search-input')).typeText('XYZ123');
+    
+    await expect(element(by.text(/no stations found/i))).toBeVisible();
+  });
+});
+```
+
+### Step 5: Add Detox Scripts to package.json
+
+```json
+{
+  "scripts": {
+    "detox:build:android": "detox build --configuration android.debug",
+    "detox:test:android": "detox test --configuration android.debug",
+    "detox:test:android:release": "detox test --configuration android.release"
+  }
+}
+```
+
+---
+
+## Part 3: Running the Tests
+
+### Run Unit Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run with coverage report
+npm run test:coverage
+```
+
+### Run E2E Tests
+
+```bash
+# Build the app for testing
+npm run detox:build:android
+
+# Run E2E tests
+npm run detox:test:android
+
+# Run specific test file
+detox test e2e/routeCalculation.e2e.js --configuration android.debug
+```
+
+---
+
+## Part 4: Continuous Integration (CI)
+
+### GitHub Actions Example
+
+Create `.github/workflows/test.yml`:
+
+```yaml
+name: Test
+
+on: [push, pull_request]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm install
+      - name: Run unit tests
+        run: npm run test:coverage
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+
+  e2e-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm install
+      - name: Build app
+        run: npm run detox:build:android
+      - name: Run E2E tests
+        run: npm run detox:test:android
+```
+
+---
+
+## Part 5: Test Coverage Goals
+
+### Coverage Targets
+- **Statements**: 70%+
+- **Branches**: 70%+
+- **Functions**: 70%+
+- **Lines**: 70%+
+
+### Priority Testing Areas
+1. Route calculation logic
+2. Fare calculation
+3. Station search and filtering
+4. User input validation
+5. Navigation flows
+6. Error handling
+
+---
+
+## Part 6: Best Practices
+
+1. **Write tests before fixing bugs** - Create a failing test that reproduces the bug
+2. **Keep tests independent** - Each test should run in isolation
+3. **Use meaningful test names** - Describe what is being tested
+4. **Mock external dependencies** - APIs, navigation, etc.
+5. **Test user behavior, not implementation** - Focus on what users do
+6. **Run tests frequently** - Use watch mode during development
+7. **Maintain test coverage** - Don't let coverage drop below threshold
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+**Jest tests failing:**
+```bash
+# Clear Jest cache
+npm test -- --clearCache
+```
+
+**Detox build errors:**
+```bash
+# Clean Android build
+cd android && ./gradlew clean
+cd .. && npm run detox:build:android
+```
+
+**Emulator not detected:**
+```bash
+# List available emulators
+emulator -list-avds
+
+# Update .detoxrc.js with correct avdName
+```
+
+---
+
+## Next Steps
+
+1. Run the test document through manual testing
+2. Implement unit tests for critical components
+3. Set up E2E tests for main user flows
+4. Configure CI pipeline
+5. Monitor test coverage over time
+6. Add performance testing with Flashlight or similar tools

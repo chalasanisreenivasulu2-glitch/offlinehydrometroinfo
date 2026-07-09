@@ -19,3 +19,13 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+buildscript {
+    ext {
+        // ... other configs
+        kotlinVersion = "1.8.0"
+    }
+    dependencies {
+        // ... other dependencies
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+    }
+}

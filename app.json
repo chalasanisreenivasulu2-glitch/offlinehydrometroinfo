@@ -1,4 +1,11 @@
 {
   "name": "HyderabadMetro",
-  "displayName": "HyderabadMetro"
+  "displayName": "HyderabadMetro",
+  "extra": {
+    "eas": {
+      "projectId": "d7ea9a23-2ee6-45c9-93a3-27711e06d1da"
+    }
+  },
+  "owner": "chsreenivasulus-team",
+  "slug": "offlinehydmetroinfo"
 }

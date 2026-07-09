@@ -1,0 +1,334 @@
+# Hyderabad Metro App - Test Cases Document
+
+## 1. Station Search & Selection
+
+### TC-001: Search Station by Name
+- **Description**: User searches for a station using the search box
+- **Preconditions**: App is launched successfully
+- **Test Steps**:
+  1. Navigate to route planner screen
+  2. Click on source station input field
+  3. Type "Miyapur" in search box
+  4. Verify search results appear
+  5. Select "Miyapur" from results
+- **Expected Result**: Miyapur station is selected as source
+- **Actual Result**: _(To be filled during testing)_
+- **Status**: _(Pass/Fail)_
+
+### TC-002: Source and Destination Selection
+- **Description**: Select both source and destination stations
+- **Test Steps**:
+  1. Select "Miyapur" as source
+  2. Select "LB Nagar" as destination
+  3. Verify both stations are displayed correctly
+- **Expected Result**: Both stations show in their respective fields
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-003: Swap Source and Destination
+- **Description**: Test swap functionality
+- **Test Steps**:
+  1. Select source and destination
+  2. Click swap button
+  3. Verify stations are swapped
+- **Expected Result**: Source becomes destination and vice versa
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-004: Invalid Station Search
+- **Description**: Search for non-existent station
+- **Test Steps**:
+  1. Type "XYZ123" in search box
+  2. Verify error handling
+- **Expected Result**: "No stations found" message or empty results
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 2. Route Calculation
+
+### TC-005: Calculate Simple Route (Same Line)
+- **Description**: Calculate route between stations on same line
+- **Test Steps**:
+  1. Select "Miyapur" as source (Red Line)
+  2. Select "Ameerpet" as destination (Red Line)
+  3. Click "Find Route" button
+  4. Verify route details
+- **Expected Result**: 
+  - Route displayed with stations in order
+  - Fare calculated correctly
+  - Travel time shown
+  - No line changes required
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-006: Calculate Route with Line Change
+- **Description**: Calculate route requiring interchange
+- **Test Steps**:
+  1. Select "Miyapur" (Red Line)
+  2. Select "MGBS" (Green Line)
+  3. Click "Find Route"
+  4. Verify interchange station shown (Ameerpet/Parade Grounds)
+- **Expected Result**: 
+  - Route shows line change at interchange
+  - Total fare calculated
+  - Transfer instructions clear
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-007: Same Station Selection
+- **Description**: Select same station as source and destination
+- **Test Steps**:
+  1. Select "Ameerpet" for both source and destination
+  2. Attempt to calculate route
+- **Expected Result**: Error message "Source and destination cannot be same"
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-008: Empty Station Selection
+- **Description**: Attempt route calculation without selecting stations
+- **Test Steps**:
+  1. Leave source/destination empty
+  2. Click "Find Route"
+- **Expected Result**: Validation error asking to select stations
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 3. Fare Calculator
+
+### TC-009: Fare Calculation - Short Distance
+- **Description**: Calculate fare for adjacent stations
+- **Test Steps**:
+  1. Select adjacent stations (e.g., Miyapur to JNTU)
+  2. Verify fare amount
+- **Expected Result**: Minimum fare (₹10 or current rate)
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-010: Fare Calculation - Maximum Distance
+- **Description**: Calculate fare for longest route
+- **Test Steps**:
+  1. Select "Miyapur" to "MGBS"
+  2. Verify fare amount
+- **Expected Result**: Maximum fare as per distance
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-011: Fare Type Selection
+- **Description**: Test different fare types (Token/Smart Card)
+- **Test Steps**:
+  1. Select stations
+  2. Toggle between fare types
+  3. Verify fare differences
+- **Expected Result**: Smart card fare should be lower than token fare
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 4. Metro Map Display
+
+### TC-012: View Complete Metro Map
+- **Description**: Display full metro network map
+- **Test Steps**:
+  1. Navigate to Map screen
+  2. Verify all lines visible (Red, Blue, Green)
+  3. Check all stations are marked
+- **Expected Result**: Complete map with all 3 lines and stations
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-013: Zoom In/Out on Map
+- **Description**: Test map zoom functionality
+- **Test Steps**:
+  1. Open map
+  2. Pinch to zoom in
+  3. Pinch to zoom out
+- **Expected Result**: Smooth zoom with proper rendering
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-014: Pan/Scroll Map
+- **Description**: Test map navigation
+- **Test Steps**:
+  1. Open map
+  2. Drag to pan in different directions
+- **Expected Result**: Map scrolls smoothly without lag
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-015: Station Marker Click
+- **Description**: Click on station marker
+- **Test Steps**:
+  1. Open map
+  2. Click on any station marker
+- **Expected Result**: Station info popup or navigation to station details
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 5. Station Information
+
+### TC-016: View Station Details
+- **Description**: Display detailed information for a station
+- **Test Steps**:
+  1. Select/click on "Ameerpet" station
+  2. View station details screen
+- **Expected Result**: 
+  - Station name displayed
+  - Line information
+  - First/Last train timings
+  - Facilities available
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-017: First/Last Train Timings
+- **Description**: Verify train timing information
+- **Test Steps**:
+  1. Open station details
+  2. Check first train time
+  3. Check last train time
+- **Expected Result**: Correct timings for weekdays/weekends
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-018: Station Facilities
+- **Description**: Display available facilities
+- **Test Steps**:
+  1. Open station with facilities (e.g., Ameerpet)
+  2. Check facility icons/list
+- **Expected Result**: Shows parking, elevators, ATM, etc.
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 6. UI/UX & Navigation
+
+### TC-019: Bottom Navigation
+- **Description**: Test navigation between main screens
+- **Test Steps**:
+  1. Click on each bottom nav item
+  2. Verify screen transitions
+- **Expected Result**: Smooth navigation to Home, Map, Fares, More
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-020: Back Button Navigation
+- **Description**: Test Android back button
+- **Test Steps**:
+  1. Navigate through multiple screens
+  2. Press back button
+- **Expected Result**: Returns to previous screen
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-021: App Launch Performance
+- **Description**: Measure app startup time
+- **Test Steps**:
+  1. Close app completely
+  2. Launch app
+  3. Note time to first interactive screen
+- **Expected Result**: Launches within 3 seconds
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-022: Orientation Change
+- **Description**: Test portrait/landscape modes
+- **Test Steps**:
+  1. Rotate device to landscape
+  2. Verify UI adapts correctly
+  3. Rotate back to portrait
+- **Expected Result**: UI responsive in both orientations
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 7. Edge Cases & Error Handling
+
+### TC-023: No Internet Connection
+- **Description**: Test app behavior without network
+- **Test Steps**:
+  1. Disable device internet
+  2. Open app
+  3. Try to use features
+- **Expected Result**: 
+  - Cached data works offline
+  - Appropriate error messages for network-dependent features
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-024: Low Memory Scenario
+- **Description**: Test app under memory pressure
+- **Test Steps**:
+  1. Open multiple heavy apps
+  2. Switch to Metro app
+- **Expected Result**: App continues to function without crashes
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-025: Special Characters in Search
+- **Description**: Enter special characters in search
+- **Test Steps**:
+  1. Type "@#$%^&*()" in station search
+  2. Verify handling
+- **Expected Result**: No crash, handles gracefully
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## 8. Accessibility
+
+### TC-026: Screen Reader Compatibility
+- **Description**: Test with TalkBack enabled
+- **Test Steps**:
+  1. Enable TalkBack
+  2. Navigate through app
+- **Expected Result**: All elements have proper labels
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+### TC-027: Font Size Adjustment
+- **Description**: Test with large font settings
+- **Test Steps**:
+  1. Change device font size to largest
+  2. Check app UI
+- **Expected Result**: Text scales appropriately without overlap
+- **Actual Result**: _(To be filled)_
+- **Status**: _(Pass/Fail)_
+
+---
+
+## Test Summary
+
+| Category | Total | Pass | Fail | Pending |
+|----------|-------|------|------|---------|
+| Station Search | 4 | - | - | 4 |
+| Route Calculation | 4 | - | - | 4 |
+| Fare Calculator | 3 | - | - | 3 |
+| Metro Map | 4 | - | - | 4 |
+| Station Info | 3 | - | - | 3 |
+| UI/UX | 4 | - | - | 4 |
+| Edge Cases | 3 | - | - | 3 |
+| Accessibility | 2 | - | - | 2 |
+| **TOTAL** | **27** | **-** | **-** | **27** |
+
+---
+
+## Critical Bugs Found
+_(To be updated during testing)_
+
+## Notes & Observations
+_(Add any additional observations during testing)_
+
+## Sign-off
+- **Tester Name**: _________________
+- **Date**: _________________
+- **Build Version**: _________________
+- **Device/Emulator**: _________________
