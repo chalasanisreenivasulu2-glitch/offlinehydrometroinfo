@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1764691756867" clover="3.2.0">
+  <project timestamp="1764691756867" name="All files">
+    <metrics statements="37" coveredstatements="37" conditionals="11" coveredconditionals="11" methods="14" coveredmethods="13" elements="62" coveredelements="61" complexity="0" loc="37" ncloc="37" packages="3" files="3" classes="3"/>
+    <package name="HyderabadMetro">
+      <metrics statements="12" coveredstatements="12" conditionals="0" coveredconditionals="0" methods="6" coveredmethods="5"/>
+      <file name="App.tsx" path="C:\Users\DELL\HyderabadMetro\App.tsx">
+        <metrics statements="12" coveredstatements="12" conditionals="0" coveredconditionals="0" methods="6" coveredmethods="5"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="10" count="2" type="stmt"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="23" count="2" type="stmt"/>
+        <line num="24" count="2" type="stmt"/>
+        <line num="25" count="2" type="stmt"/>
+        <line num="28" count="2" type="stmt"/>
+        <line num="43" count="6" type="stmt"/>
+        <line num="56" count="12" type="stmt"/>
+        <line num="71" count="2" type="stmt"/>
+      </file>
+    </package>
+    <package name="HyderabadMetro.src.components">
+      <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="5" coveredmethods="5"/>
+      <file name="StationSearch.js" path="C:\Users\DELL\HyderabadMetro\src\components\StationSearch.js">
+        <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="5" coveredmethods="5"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="5" count="4" type="stmt"/>
+        <line num="7" count="4" type="stmt"/>
+        <line num="8" count="12" type="stmt"/>
+        <line num="11" count="4" type="stmt"/>
+        <line num="21" count="14" type="stmt"/>
+        <line num="23" count="10" type="stmt"/>
+      </file>
+    </package>
+    <package name="HyderabadMetro.src.utils">
+      <metrics statements="18" coveredstatements="18" conditionals="11" coveredconditionals="11" methods="3" coveredmethods="3"/>
+      <file name="fareCalculator.js" path="C:\Users\DELL\HyderabadMetro\src\utils\fareCalculator.js">
+        <metrics statements="18" coveredstatements="18" conditionals="11" coveredconditionals="11" methods="3" coveredmethods="3"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="28" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="29" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="31" count="7" type="stmt"/>
+        <line num="34" count="7" type="stmt"/>
+        <line num="35" count="27" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="7" type="stmt"/>
+        <line num="37" count="7" type="stmt"/>
+        <line num="42" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="46" count="7" type="stmt"/>
+        <line num="55" count="2" type="stmt"/>
+        <line num="58" count="2" type="cond" truecount="4" falsecount="0"/>
+        <line num="62" count="1" type="stmt"/>
+        <line num="70" count="2" type="stmt"/>
+        <line num="71" count="2" type="stmt"/>
+        <line num="72" count="2" type="stmt"/>
+        <line num="73" count="2" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>
