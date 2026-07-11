@@ -1,29 +1,33 @@
 ﻿import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import HomeScreen from './src/screens/HomeScreen';
+import StationsScreen from './src/screens/StationsScreen';
+import FareScreen from './src/screens/FareScreen';
+import RouteFinderScreen from './src/screens/RouteFinderScreen';
+import NearbyStationsScreen from './src/screens/NearbyStationsScreen';
+import TrainTimingsScreen from './src/screens/TrainTimingsScreen';
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Hyderabad Metro App</Text>
-      <Text style={styles.subtext}>App is working!</Text>
-    </View>
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: '#0066CC',
+          tabBarInactiveTintColor: '#999',
+          headerStyle: { backgroundColor: '#0066CC' },
+          headerTintColor: '#fff',
+        }}
+      >
+        <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarLabel: '🏠 Home' }} />
+        <Tab.Screen name="Stations" component={StationsScreen} options={{ tabBarLabel: '🔍 Stations' }} />
+        <Tab.Screen name="Fare" component={FareScreen} options={{ tabBarLabel: '💰 Fare' }} />
+        <Tab.Screen name="Routes" component={RouteFinderScreen} options={{ tabBarLabel: '🗺️ Routes' }} />
+        <Tab.Screen name="Nearby" component={NearbyStationsScreen} options={{ tabBarLabel: '📍 Nearby' }} />
+        <Tab.Screen name="Timings" component={TrainTimingsScreen} options={{ tabBarLabel: '🕐 Timings' }} />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  text: {
-    fontSize: 24,
-    fontWeight: 'bold',
-  },
-  subtext: {
-    fontSize: 16,
-    color: 'green',
-    marginTop: 10,
-  },
-});
