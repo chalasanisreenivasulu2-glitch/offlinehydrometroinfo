@@ -5,29 +5,16 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.hyderabad.metro"
     },
     "android": {
       "package": "com.hyderabad.metro",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0066CC"
-      },
-      "versionCode": 2
-    },
-    "plugins": [],
-    "extra": {
-      "eas": {
-        "projectId": "2a066b4b-97d3-4a59-9de5-12f880d66026"
       }
-    },
-    "owner": "chsreenivasulu",
-    "runtimeVersion": "1.0.0",
-    "updates": {
-      "url": "https://u.expo.dev/2a066b4b-97d3-4a59-9de5-12f880d66026"
     }
   }
 }
