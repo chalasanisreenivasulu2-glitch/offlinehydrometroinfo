@@ -1,0 +1,46 @@
+﻿# Dependencies
+node_modules/
+
+# Git
+.git/
+
+# Tests
+**/__tests__/
+**/*.test.js
+**/*.test.ts
+coverage/
+
+# Docs
+*.md
+LICENSE
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.backup
+*.corrupted
+*.old
+
+# Large extracted folders
+apk_contents/
+aab_contents/
+original_app/
+recovered_code/
+recovered_source/
+
+# Original APK/AAB (not needed for build)
+*.apk
+*.aab
+*.zip
+
+# Expo
+.expo/
+
+# Source maps
+*.map
